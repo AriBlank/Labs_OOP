@@ -18,6 +18,7 @@ void ObjectMenu::createActions(){
 
     point = new QAction (QIcon(":/icons/dotImage.png"), "Point", ObjectGroup);
     point->setCheckable(true);
+    //point->setToolTip("Pointttt");
     line = new QAction (QIcon(":/icons/lineImage.png"), "Line", ObjectGroup);
     line->setCheckable(true);
     rect = new QAction (QIcon(":/icons/rectImage.png"),"Rectangle", ObjectGroup);

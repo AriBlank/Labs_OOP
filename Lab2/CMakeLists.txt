@@ -8,7 +8,7 @@ set(Qt6_DIR D:/Qt/6.12.0/mingw_64/lib/cmake/Qt6)
 
 set(CMAKE_AUTORCC ON)
 
-add_executable(Lab2 main.cpp mainwindow.cpp mainwindow.ui drawarea.h drawarea.cpp resources.qrc)
+add_executable(Lab2 main.cpp mainwindow.cpp mainwindow.ui drawarea.h drawarea.cpp resources.qrc shapes.h shapes.cpp)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 target_link_libraries(Lab2 PRIVATE Qt6::Widgets)

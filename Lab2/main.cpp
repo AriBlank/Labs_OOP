@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "drawarea.h"
+#include "shapes.h"
 #include <QWidget>
 #include <QMainWindow>
 
