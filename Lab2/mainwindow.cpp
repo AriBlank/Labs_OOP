@@ -18,13 +18,21 @@ void ObjectMenu::createActions(){
 
     point = new QAction (QIcon(":/icons/dotImage.png"), "Point", ObjectGroup);
     point->setCheckable(true);
+    point->setIconVisibleInMenu(false);
     //point->setToolTip("Pointttt");
+
     line = new QAction (QIcon(":/icons/lineImage.png"), "Line", ObjectGroup);
     line->setCheckable(true);
+    line->setIconVisibleInMenu(false);
+
     rect = new QAction (QIcon(":/icons/rectImage.png"),"Rectangle", ObjectGroup);
     rect->setCheckable(true);
+    rect->setIconVisibleInMenu(false);
+
     ellipse = new QAction (QIcon(":/icons/ellipseImage.png"),"Ellipses", ObjectGroup);
     ellipse->setCheckable(true);
+    ellipse->setIconVisibleInMenu(false);
+
 
     connect(point, &QAction::triggered, [this](){drawingShapes->getTool(Tool::PointTool); this->setWindowTitle("Lab2 - Point"); });
     connect(line, &QAction::triggered, [this](){drawingShapes->getTool(Tool::LineTool); this->setWindowTitle("Lab2 - Line");});
