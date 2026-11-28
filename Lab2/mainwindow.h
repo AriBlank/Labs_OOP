@@ -3,6 +3,7 @@
 #include <QMainWindow>
 #include <QApplication>
 #include "drawarea.h"
+#include <QActionGroup>
 
 class ObjectMenu : public QMainWindow { 
     public:
@@ -17,7 +18,7 @@ class ObjectMenu : public QMainWindow {
 
     QMenu *file;
 
-    QAction *quit;
+    QActionGroup *ObjectGroup;
     QAction *point;
     QAction *line;
     QAction *rect;

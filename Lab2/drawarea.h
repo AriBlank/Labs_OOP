@@ -66,12 +66,12 @@ class RectShape : public Shapes {
     public:
     void draw(QPainter *painter) override;
     RectShape(QPoint sp, QPoint ep);
-    static QPoint rightBottomPoint(QPoint sp, QPoint ep);
 };
 
 class EllipseShape : public Shapes {
     public:
     void draw(QPainter *painter) override;
     EllipseShape(QPoint sp, QPoint ep);
+    static QPoint rightBottomPoint(QPoint sp, QPoint ep);
 };
 

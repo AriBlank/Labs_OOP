@@ -32,23 +32,22 @@ void LineShape::draw(QPainter *painter){
 }
 
 
-QPoint RectShape::rightBottomPoint(QPoint sp, QPoint ep){
+QPoint EllipseShape::rightBottomPoint(QPoint sp, QPoint ep){
     QPoint newSp((sp.rx() - (ep.rx() - sp.rx())), (sp.ry() - (ep.ry() - sp.ry())));
     return newSp;
 }
-RectShape::RectShape(QPoint sp, QPoint ep):Shapes(rightBottomPoint(sp, ep), ep){}
+RectShape::RectShape(QPoint sp, QPoint ep):Shapes(sp, ep){}
 void RectShape::draw(QPainter *painter){
-    painter->setBrush(QColor(157, 199, 129));
     painter->setPen(QPen(shapeColor, shapeWidth, Qt::SolidLine));
-    painter->drawRect((QRectF(lastPoint, startPoint)).normalized());
+    painter->drawRect((QRectF(startPoint, lastPoint)).normalized());
 }
 
 
-EllipseShape::EllipseShape(QPoint sp, QPoint ep) : Shapes(sp,ep){}
+EllipseShape::EllipseShape(QPoint sp, QPoint ep) : Shapes(rightBottomPoint(sp, ep), ep){}
 void EllipseShape::draw(QPainter *painter){
-    painter->setBrush(Qt::NoBrush);
+    painter->setBrush(QColor(157, 199, 129));
     painter->setPen(QPen(shapeColor, shapeWidth, Qt::SolidLine));
-    painter->drawEllipse((QRectF(startPoint, lastPoint)).normalized());
+    painter->drawEllipse((QRectF(lastPoint, startPoint)).normalized());
 }
 
 void DrawingShapes::mousePressEvent(QMouseEvent *event){
@@ -126,20 +125,20 @@ void DrawingShapes::paintEvent(QPaintEvent *event){
     if (dragging){
         switch(currentTool){
         case Tool::LineTool:
-            painter.setPen(QPen(Qt::black, 2, Qt::DashLine));
+            painter.setPen(QPen(Qt::black, 2, Qt::SolidLine));
             painter.drawLine(startPoint, lastPoint);
             break;
 
         case Tool::RectangleTool:
-            painter.setPen(QPen(Qt::black, 2, Qt::DashLine));
+            painter.setPen(QPen(Qt::black, 2, Qt::SolidLine));
             painter.setBrush(Qt::NoBrush);
-            painter.drawRect(QRectF(RectShape::rightBottomPoint(startPoint, lastPoint), lastPoint).normalized());
+            painter.drawRect(QRectF(startPoint, lastPoint).normalized());
             break;
 
         case Tool::EllipseTool:
-            painter.setPen(QPen(Qt::black, 2, Qt::DashLine));
+            painter.setPen(QPen(Qt::black, 2, Qt::SolidLine));
             painter.setBrush(Qt::NoBrush);
-            painter.drawEllipse(QRectF(startPoint, lastPoint).normalized());
+            painter.drawEllipse(QRectF(EllipseShape::rightBottomPoint(startPoint, lastPoint), lastPoint).normalized());
             break;
         }
     }

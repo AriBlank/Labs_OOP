@@ -12,14 +12,15 @@ drawingShapes(new DrawingShapes(this)){
 };
 
 void ObjectMenu::createActions(){
-    //quit = new QAction ("Quit", this);
-    point = new QAction ("Point", this);
-    line = new QAction ("Line", this);
-    rect = new QAction ("Rectangle", this);
-    ellipse = new QAction ("Ellipses", this);
+    ObjectGroup = new QActionGroup(this);
+    ObjectGroup->setExclusive(true);
 
-    //connect(quit, &QAction::triggered, QApplication::quit);
-    connect(point, &QAction::triggered, [this](){drawingShapes->getTool(Tool::PointTool); this->setWindowTitle("Lab2 - Point");});
+    point = new QAction ("Point", ObjectGroup);
+    line = new QAction ("Line", ObjectGroup);
+    rect = new QAction ("Rectangle", ObjectGroup);
+    ellipse = new QAction ("Ellipses", ObjectGroup);
+
+    connect(point, &QAction::triggered, [this](){drawingShapes->getTool(Tool::PointTool); this->setWindowTitle("Lab2 - Point"); });
     connect(line, &QAction::triggered, [this](){drawingShapes->getTool(Tool::LineTool); this->setWindowTitle("Lab2 - Line");});
     connect(rect, &QAction::triggered, [this](){drawingShapes->getTool(Tool::RectangleTool); this->setWindowTitle("Lab2 - Rectangle");});
     connect(ellipse, &QAction::triggered, [this](){drawingShapes->getTool(Tool::EllipseTool); this->setWindowTitle("Lab2 - Ellipse");});
@@ -29,9 +30,13 @@ void ObjectMenu::createMenus(){
     menuBar()->addMenu("File");
     file = menuBar()->addMenu("Objects");
     menuBar()->addMenu("Help");
-    //file->addAction(quit);
+
     file->addAction(point);
+    file->actions().back()->setCheckable(true);
     file->addAction(line);
+    file->actions().back()->setCheckable(true);
     file->addAction(rect);
+    file->actions().back()->setCheckable(true);
     file->addAction(ellipse);
+    file->actions().back()->setCheckable(true);
 }
