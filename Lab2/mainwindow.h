@@ -4,6 +4,7 @@
 #include <QApplication>
 #include "drawarea.h"
 #include <QActionGroup>
+#include <QToolBar>
 
 class ObjectMenu : public QMainWindow { 
     public:
@@ -15,8 +16,10 @@ class ObjectMenu : public QMainWindow {
 
     void createMenus();
     void createActions();
+    void createMenus2();
 
     QMenu *file;
+    QToolBar *iconbar;
 
     QActionGroup *ObjectGroup;
     QAction *point;

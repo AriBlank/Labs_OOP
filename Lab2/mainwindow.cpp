@@ -9,16 +9,21 @@ drawingShapes(new DrawingShapes(this)){
     drawingShapes->setStyleSheet("background-color:white;");
     createActions();
     createMenus();
+    createMenus2();
 };
 
 void ObjectMenu::createActions(){
     ObjectGroup = new QActionGroup(this);
     ObjectGroup->setExclusive(true);
 
-    point = new QAction ("Point", ObjectGroup);
-    line = new QAction ("Line", ObjectGroup);
-    rect = new QAction ("Rectangle", ObjectGroup);
-    ellipse = new QAction ("Ellipses", ObjectGroup);
+    point = new QAction (QIcon(":/icons/dotImage.png"), "Point", ObjectGroup);
+    point->setCheckable(true);
+    line = new QAction (QIcon(":/icons/lineImage.png"), "Line", ObjectGroup);
+    line->setCheckable(true);
+    rect = new QAction (QIcon(":/icons/rectImage.png"),"Rectangle", ObjectGroup);
+    rect->setCheckable(true);
+    ellipse = new QAction (QIcon(":/icons/ellipseImage.png"),"Ellipses", ObjectGroup);
+    ellipse->setCheckable(true);
 
     connect(point, &QAction::triggered, [this](){drawingShapes->getTool(Tool::PointTool); this->setWindowTitle("Lab2 - Point"); });
     connect(line, &QAction::triggered, [this](){drawingShapes->getTool(Tool::LineTool); this->setWindowTitle("Lab2 - Line");});
@@ -32,11 +37,17 @@ void ObjectMenu::createMenus(){
     menuBar()->addMenu("Help");
 
     file->addAction(point);
-    file->actions().back()->setCheckable(true);
     file->addAction(line);
-    file->actions().back()->setCheckable(true);
     file->addAction(rect);
-    file->actions().back()->setCheckable(true);
     file->addAction(ellipse);
-    file->actions().back()->setCheckable(true);
+}
+
+void ObjectMenu::createMenus2(){
+    iconbar = addToolBar("ToolBar");
+    iconbar->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    iconbar->addAction(point);
+    iconbar->addAction(line);
+    iconbar->addAction(rect);
+    iconbar->addAction(ellipse);
+
 }
