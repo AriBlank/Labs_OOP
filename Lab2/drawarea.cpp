@@ -38,6 +38,14 @@ void DrawingShapes::mousePressEvent(QMouseEvent *event){
         case Tool::EllipseTool:
             update();
             break;
+
+        case Tool::EllipseLineTool:
+            update();
+            break;
+
+        case Tool::CubeTool:
+            update();
+            break;
         }   
     }
 }
@@ -74,6 +82,20 @@ void DrawingShapes::mouseReleaseEvent(QMouseEvent *event){
                     objects.append(obj);
                 }
                 break;
+            
+            case Tool::EllipseLineTool:
+                if (objects.size()<107){
+                    EllipseLineShape *obj = new EllipseLineShape(startPoint, lastPoint);
+                    objects.append(obj);
+                }
+                break;
+
+            case Tool::CubeTool:
+                if (objects.size()<107){
+                    CubeShape *obj = new CubeShape(startPoint, lastPoint);
+                    objects.append(obj);
+                }
+                break;
         }
         update();
     }
@@ -87,20 +109,33 @@ void DrawingShapes::paintEvent(QPaintEvent *event){
     if (dragging){
         switch(currentTool){
         case Tool::LineTool:
-            painter.setPen(QPen(Qt::black, 2, Qt::SolidLine));
+            painter.setPen(QPen(Qt::black, 2, Qt::DashLine));
             painter.drawLine(startPoint, lastPoint);
             break;
 
         case Tool::RectangleTool:
-            painter.setPen(QPen(Qt::black, 2, Qt::SolidLine));
+            painter.setPen(QPen(Qt::black, 2, Qt::DashLine));
             painter.setBrush(Qt::NoBrush);
             painter.drawRect(QRectF(startPoint, lastPoint).normalized());
             break;
 
         case Tool::EllipseTool:
-            painter.setPen(QPen(Qt::black, 2, Qt::SolidLine));
+            painter.setPen(QPen(Qt::black, 2, Qt::DashLine));
             painter.setBrush(Qt::NoBrush);
             painter.drawEllipse(QRectF(EllipseShape::rightBottomPoint(startPoint, lastPoint), lastPoint).normalized());
+            break;
+
+        case Tool::EllipseLineTool:{
+            EllipseLineShape temp(startPoint, lastPoint);
+            temp.setPenStyle(Qt::DashLine);
+            temp.draw(&painter);
+            break;
+        }
+
+        case Tool::CubeTool:
+            CubeShape temp(startPoint, lastPoint);
+            temp.setPenStyle(Qt::DashLine);
+            temp.draw(&painter);
             break;
         }
     }

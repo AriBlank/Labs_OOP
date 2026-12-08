@@ -26,6 +26,8 @@ class ObjectMenu : public QMainWindow {
     QAction *line;
     QAction *rect;
     QAction *ellipse;
+    QAction *ellipseLine;
+    QAction *cube;
 };
 
 

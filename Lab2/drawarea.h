@@ -16,7 +16,9 @@ enum class Tool {
     PointTool,
     LineTool,
     RectangleTool,
-    EllipseTool
+    EllipseTool,
+    EllipseLineTool,
+    CubeTool
 };
 
 class DrawingShapes : public QWidget {
