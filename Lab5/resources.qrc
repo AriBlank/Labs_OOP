@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/dotImage.png</file>
+        <file>icons/ellipseImage.png</file>
+        <file>icons/lineImage.png</file>
+        <file>icons/rectImage.png</file>
+        <file>icons/ellipseLine.png</file>
+        <file>icons/cube.png</file>
+    </qresource>
+</RCC>

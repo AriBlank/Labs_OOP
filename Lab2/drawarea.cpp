@@ -2,6 +2,10 @@
 #include <Qt>
 #include <QPainter>
 #include <QPen>
+#include <QStyle>
+#include <QStyleOption>
+
+const int amObjects = 107;
 
 DrawingShapes::DrawingShapes(QWidget *parent) : QWidget(parent){
     setAttribute(Qt::WA_StaticContents);
@@ -19,10 +23,13 @@ void DrawingShapes::mousePressEvent(QMouseEvent *event){
         lastPoint = startPoint;
         switch(currentTool){
         case Tool::PointTool:
-            if(objects.size()<107){
+            if(objects.size()<amObjects){
                 PointShape *obj = new PointShape(startPoint);
                 objects.append(obj);
                 dragging = false;
+
+                emit objCreated("Point", startPoint, startPoint);
+
                 update();
             }
             break;
@@ -61,48 +68,56 @@ void DrawingShapes::mouseReleaseEvent(QMouseEvent *event){
     if (event->button() == Qt::LeftButton && dragging) {
         lastPoint = event->position().toPoint();
         dragging = false;
+        if (objects.size()>=amObjects){
+            return;
+        }
+
+        Shapes *obj = nullptr; 
+
+        QString shapeName;
         switch(currentTool){
             case Tool::LineTool:
-                if(objects.size()<107){
-                    LineShape *obj = new LineShape(startPoint, lastPoint);
-                    objects.append(obj);
-                }
+                obj = new LineShape(startPoint, lastPoint);
+                shapeName = "Line";
                 break;
 
             case Tool::RectangleTool:
-                if(objects.size()<107){
-                    RectShape *obj = new RectShape(startPoint, lastPoint);
-                    objects.append(obj);
-                }
+                obj = new RectShape(startPoint, lastPoint);
+                shapeName = "Rectangle";
                 break;
 
             case Tool::EllipseTool:
-                if(objects.size()<107){
-                    EllipseShape *obj = new EllipseShape(startPoint, lastPoint);
-                    objects.append(obj);
-                }
+                obj = new EllipseShape(startPoint, lastPoint);
+                shapeName="Ellipse";
                 break;
             
             case Tool::EllipseLineTool:
-                if (objects.size()<107){
-                    EllipseLineShape *obj = new EllipseLineShape(startPoint, lastPoint);
-                    objects.append(obj);
-                }
+                obj = new EllipseLineShape(startPoint, lastPoint);
+                shapeName="Line Segment";
                 break;
 
             case Tool::CubeTool:
-                if (objects.size()<107){
-                    CubeShape *obj = new CubeShape(startPoint, lastPoint);
-                    objects.append(obj);
-                }
+                obj = new CubeShape(startPoint, lastPoint);
+                shapeName="Cube";
                 break;
+        }
+        if (obj != nullptr) {
+            objects.append(obj);
+
+            emit objCreated(shapeName, startPoint, lastPoint);
         }
         update();
     }
 }
 
 void DrawingShapes::paintEvent(QPaintEvent *event){
+    QStyleOption widgetSettings; //створює об'єкт класа який відповідає за збереження параметрів для QStyle функцій
+    widgetSettings.initFrom(this);//записує в параметри характеристики віджету
+
     QPainter painter(this);
+
+    style()->drawPrimitive(QStyle::PE_Widget, &widgetSettings, &painter, this);
+
     for(int i {0}; i < objects.size(); i++){
         objects[i]->draw(&painter);
     }
@@ -144,5 +159,36 @@ Tool DrawingShapes::getTool(Tool newTool){
     Tool oldTool = currentTool;
     currentTool = newTool;
     return  oldTool;
+}
+
+void DrawingShapes::clearObj(){
+    for (Shapes *obj : objects) {
+        delete obj;
+    }
+
+    objects.clear();
+    update();
+}
+
+void DrawingShapes::addObjectFromData(const QString &shape, const QPoint &spt, const QPoint &ept){
+    Shapes *obj = nullptr;
+    
+    if (shape == "Point")
+        obj = new PointShape(spt);
+    else if (shape == "Line")
+        obj = new LineShape(spt, ept);
+    else if (shape == "Rectangle")
+        obj = new RectShape(spt, ept);
+    else if (shape == "Ellipse")
+        obj = new EllipseShape(spt, ept);
+    else if (shape == "Line Segment")
+        obj = new EllipseLineShape(spt, ept);
+    else if (shape == "Cube")
+        obj = new CubeShape(spt, ept);
+
+    if (obj != nullptr) {
+        objects.append(obj);
+        update();
+    }
 }
 

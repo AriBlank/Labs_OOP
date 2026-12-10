@@ -7,7 +7,7 @@
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-    ObjectMenu window;
+    ObjectMenu &window = ObjectMenu::instance();
     window.resize(650,400);
     window.setWindowTitle("Lab2");
     window.show();

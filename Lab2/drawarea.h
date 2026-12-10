@@ -10,6 +10,7 @@
 #include <QColor>
 #include <QList>
 #include <QPainter>
+#include <QObject>
 
 enum class Tool {
     NoTool,
@@ -22,10 +23,15 @@ enum class Tool {
 };
 
 class DrawingShapes : public QWidget {
+
+    Q_OBJECT
+
     public:
     DrawingShapes(QWidget *parent = nullptr);
     Tool getTool(Tool newTool);
     ~DrawingShapes();
+    void clearObj();
+    void addObjectFromData(const QString &shape, const QPoint &spt, const QPoint &ept);
     
     protected:
     void mousePressEvent(QMouseEvent *event);
@@ -40,4 +46,8 @@ class DrawingShapes : public QWidget {
     bool dragging = false; 
     QColor penColor;
     QList <Shapes*> objects;
+
+    signals:
+    void objCreated(const QString &shape, const QPoint &spt, const QPoint &ept);
+    
 };
